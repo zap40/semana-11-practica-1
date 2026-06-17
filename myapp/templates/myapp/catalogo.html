@@ -1,0 +1,24 @@
+{% extends 'myapp/base.html' %}
+
+{% block titulo %}{{ titulo_pagina }}{% endblock %}
+
+{% block contenido %}
+    <h1>{{ titulo_pagina }}</h1>
+    <p>Lista de productos disponibles cargados desde el contexto:</p>
+
+    {% if object_list %}
+        <ul>
+        {% for producto in object_list %}
+            <li>
+                <strong>{{ producto.nombre|title }}</strong> 
+                - Precio: <span class="precio">S/. {{ producto.precio }}</span> 
+                (Ingreso: {{ producto.fecha_ingreso|date:"d/m/Y" }})
+            </li>
+        {% empty %}
+            <li>No hay productos registrados actualmente.</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No se encontraron productos en el sistema.</p>
+    {% endif %}
+{% endblock %}

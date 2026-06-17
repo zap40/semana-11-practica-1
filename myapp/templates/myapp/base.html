@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}{% endblock %} - UNCP</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f9; color: #333; }
+        nav { background-color: #007bff; padding: 15px; text-align: center; }
+        nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; }
+        nav a:hover { text-decoration: underline; }
+        .container { padding: 30px; max-width: 1000px; margin: 0 auto; background: white; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-top: 20px; }
+        footer { text-align: center; padding: 20px; background: #333; color: white; position: fixed; width: 100%; bottom: 0; }
+        .precio { color: #28a745; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="{% url 'myapp:home' %}">Inicio</a>
+        <a href="{% url 'myapp:catalogo' %}">Ver Catálogo</a>
+    </nav>
+
+    <div class="container">
+        {% block contenido %}
+        {% endblock %}
+    </div>
+
+    <footer>
+        <p>&copy; 2026 - Facultad de Ingeniería de Sistemas - UNCP</p>
+    </footer>
+
+</body>
+</html>
